@@ -42,25 +42,30 @@ one('#year').textContent = String(new Date().getFullYear());
 
 // Each service has a concrete example. No external tools or visitor data are used.
 const examples = {
+  funnels:[
+    ["target", "A visitor clicks your ad", "The offer is a free sample lesson"],
+    ["pages", "They try the lesson", "An email answers common questions"],
+    ["check", "They enroll in your course", "Welcome emails start automatically"]
+  ],
+  email:[
+    ["envelope", "A subscriber joins your list", "They choose a goal in your first email"],
+    ["pages", "They get a useful guide", "The topic matches their goal"],
+    ["check", "They book a consultation", "Sales emails switch to appointment tips"]
+  ],
+  upsells:[
+    ["pages", "A shopper chooses a product", "Checkout offers a matching accessory"],
+    ["envelope", "They receive care tips", "A useful email after delivery"],
+    ["check", "It’s time for a refill", "A reminder links to their last order"]
+  ],
   automation:[
-    ['envelope','A lead asks for a quote','Website inquiry'],
-    ['spark','AI drafts a personal reply','Ready for your review'],
-    ['check','The lead books a call','Follow-ups paused automatically']
+    ["envelope", "A lead asks for a quote", "The inquiry enters your sales system"],
+    ["spark", "AI drafts a personal reply", "Using your offer and pricing details"],
+    ["check", "The lead books a call", "Follow-ups pause automatically"]
   ],
   leads:[
-    ['target','Define the right customer','Industry, location, and services'],
-    ['spark','AI reviews each website','Rank prospects by fit'],
-    ['envelope','Review a tailored introduction','You choose who to contact']
-  ],
-  ads:[
-    ['target','Two ad ideas, one audience','Customer story vs. product demo'],
-    ['chart','Compare cost per sale','Connect ad clicks to purchases'],
-    ['check','Keep the better performer','Test a new opening line next']
-  ],
-  copy:[
-    ['pages','A visitor views your course','Sales page and video'],
-    ['envelope','They sign up for a sample','Email delivers the first lesson'],
-    ['check','They enroll in the course','Welcome emails replace the pitch']
+    ["target", "Define the right customer", "Industry, location, and services"],
+    ["spark", "AI reviews each website", "Rank prospects by fit"],
+    ["envelope", "Review a tailored introduction", "You choose who to contact"]
   ]
 };
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -103,26 +108,26 @@ const journeys = [
     ['Filter for fit','Add service area, timing, and price range to your quote form. Give good-fit prospects a direct way to book.'],
     ['Remove a booking obstacle','Put a price range, one relevant customer story, and available times next to your booking button. Test it against the current page.'],
     ['Build a quote sequence','After each quote, schedule an email answering a common question, with a link to pick a time. Stop reminders when they reply or book.'],
-    ['Make repeat booking easy','Pick a natural rebooking interval for each service. Invite past customers to choose a time before that date.']
+    ['Offer the next appointment','After a completed appointment, send care tips first. Then invite the customer to rebook at the right interval for that service. Stop the reminder once they book.']
   ],
   [
     ['Attract the right shopper','Use a short product finder to learn the shopper’s use case. Recommend one product and offer to email the comparison.'],
     ['Improve the product page','Show the item in use and answer the biggest shipping or returns question beside the buy button. Compare completed orders per visit.'],
     ['Recover abandoned carts','For opted-in shoppers, send a cart reminder with a direct link and one helpful product answer. Cancel it as soon as an order comes in.'],
-    ['Time the next order','Estimate when a buyer will need a refill or an accessory. Send a relevant suggestion to opted-in buyers and exclude recent purchasers.']
+    ['Plan the second purchase','Offer a useful add-on at checkout. Follow up with product tips, then send opted-in buyers a reorder link when they’re likely to need a refill.']
   ],
   [
     ['Qualify with a sample lesson','Offer one useful lesson. Ask new subscribers what they want to achieve and offer the next step that matches their answer.'],
     ['Show what changes after enrollment','Test a short lesson preview and a student example on the sales page. Put the price and enrollment link beside them.'],
     ['Follow up after the lesson','Send opted-in viewers different emails based on whether they finished the lesson. Stop the pitch when a student enrolls.'],
-    ['Bring learners back','Find the first lesson where people tend to drop off. Offer a short recap and a direct link to resume before the next renewal.']
+    ['Build a path to the next course','Help inactive learners resume with a recap and a direct lesson link. Invite graduates to the next course once they finish the first one.']
   ]
 ];
 const automate = [
   ['Sort new leads with AI','Use AI to group inquiries by need and flag missing information. Review the first batch before routing good matches to sales.'],
   ['Turn objections into tests','Have AI group the questions in your sales conversations. Answer the most common one on the page, then compare conversion rates.'],
   ['Personalize the first reply','Let AI draft replies from approved product and service details. Keep pricing exceptions and unusual questions in your review queue.'],
-  ['Make outreach relevant','Group customers by their last purchase. Use AI to draft a useful reminder for each group and review it before scheduling.']
+  ['Automate the follow-up','Group buyers by their last purchase. Use AI to tailor follow-up emails, then automate the timing and stop each sequence when the customer buys again.']
 ];
 const metrics = [
   ['Cost per qualified inquiry','Bookings per inquiry','Time to first reply','Repeat booking rate'],
@@ -164,13 +169,13 @@ function renderPlan() {
     const summary = answers.map((answer,i) => prompts[i].options[answer]);
     planText = ['My growth plan', ...summary, '', title.textContent, '', ...plan.map(pair => pair.join('\n') + '\n'), 'Vardan Gdikyan · vardan@vardangdikyan.com'].join('\n');
     const email = [
-      'Hi Vardan,', '', 'I’d like to talk about ' + summary[2].toLowerCase() + '.',
+      'Hi Vardan,', '', 'I’d like your help building a marketing system for ' + summary[2].toLowerCase() + '.',
       'I used the growth planner on your site and chose these answers.', '',
       ...summary.map(answer => '• ' + answer), '',
       'I’d like to track ' + metric.toLowerCase() + ' and try the following steps.', '',
       ...plan.map(pair => '• ' + pair[0]), '', 'My business is '
     ].join('\r\n');
-    one('#discuss').href = 'mailto:vardan@vardangdikyan.com?subject=My%20growth%20plan&body=' + encodeURIComponent(email);
+    one('#discuss').href = 'mailto:vardan@vardangdikyan.com?subject=My%20marketing%20system&body=' + encodeURIComponent(email);
     one('#plan-status').textContent = '';
   } else {
     title.textContent = prompts[step].title;
