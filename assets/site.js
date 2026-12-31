@@ -110,6 +110,9 @@ const shell = one('#scheduler');
 const slot = one('#calendar-slot');
 const notice = one('#calendar-notice');
 const retry = one('#retry');
+const receiptToggle = one('#booking-details');
+const hostImage = one('#host-image');
+const initialTitle = callTitle.textContent;
 let activeBooking = '';
 let loadingTimer, revealTimer;
 let currentBrief;
@@ -132,16 +135,40 @@ function getBookingURL(brief) {
   return url.href.replaceAll('+', '%20');
 }
 
-function inquiryEmail([offer,channel,priority]) {
-  const body = [
-    'Hi Vardan,', '',
-    'I’d like a personalized growth plan for my business. Here are my answers.', '',
-    'What I sell: ' + offer,
-    'How customers find me: ' + channel,
-    'My priority: ' + priority, '',
-    'Business name or website: '
-  ].join('\r\n');
-  return 'mailto:vardan@vardangdikyan.com?subject=Personalized%20growth%20plan&body=' + encodeURIComponent(body);
+// Calendly’s own receipt contains photos. Keep that frame intact and unfiltered
+// for the invitation and meeting details, and show the site confirmation first.
+hostImage.addEventListener('load', () => { hostImage.hidden = false; });
+hostImage.addEventListener('error', () => { hostImage.hidden = true; });
+
+function setReceiptOpen(open) {
+  shell.hidden = !open;
+  receiptToggle.setAttribute('aria-expanded', String(open));
+  one('span',receiptToggle).textContent = open ? 'Hide booking details' : 'View booking details';
+}
+
+receiptToggle.addEventListener('click', () => {
+  setReceiptOpen(shell.hidden);
+  if (!shell.hidden) receiptToggle.scrollIntoView({block:'start'});
+});
+
+function showConfirmation(frame) {
+  if (bookingSection.classList.contains('booked')) return;
+  clearTimeout(loadingTimer);
+  clearTimeout(revealTimer);
+  bookingSection.classList.add('booked');
+  setReceiptOpen(false);
+  shell.classList.add('ready');
+  notice.hidden = true;
+  slot.style.width = '';
+  slot.inert = false;
+  frame.title = 'Calendly booking details and invitation';
+  one('#call-options').hidden = true;
+  one('.host-photo').hidden = false;
+  hostImage.src = hostImage.dataset.src;
+  callTitle.textContent = 'You’re booked.';
+  one('#confirmation').hidden = false;
+  callTitle.focus({preventScroll:true});
+  requestAnimationFrame(() => bookingSection.scrollIntoView({behavior:'instant',block:'start'}));
 }
 
 function displayError() {
@@ -171,6 +198,12 @@ function mountBooking(force = false) {
   activeBooking = url;
   clearTimeout(loadingTimer);
   clearTimeout(revealTimer);
+  bookingSection.classList.remove('booked');
+  one('#confirmation').hidden = true;
+  one('.host-photo').hidden = true;
+  one('#call-options').hidden = false;
+  callTitle.textContent = currentBrief ? 'Let’s go over your plan.' : initialTitle;
+  shell.hidden = false;
   slot.style.width = shell.clientWidth + 'px';
   slot.inert = true;
   shell.classList.remove('ready');
@@ -193,6 +226,10 @@ window.addEventListener('message', event => {
   const frame = one('iframe',slot);
   if (!frame || event.source !== frame.contentWindow) return;
   const name = event.data?.event;
+  if (name === 'calendly.event_scheduled') {
+    showConfirmation(frame);
+    return;
+  }
   if (name === 'calendly.event_type_viewed') displayCalendar();
   if (name === 'calendly.date_and_time_selected') {
     displayCalendar();
@@ -222,10 +259,6 @@ if ('IntersectionObserver' in window) {
 
 function finishQuestions() {
   currentBrief = answers.map((answer,i) => prompts[i].options[answer]);
-  const mail = inquiryEmail(currentBrief);
-  one('#email-option').href = mail;
-  one('#email').href = mail;
-  callTitle.textContent = 'Let’s go over your plan.';
   step = 0;
   modal.close();
   mountBooking();
@@ -262,27 +295,70 @@ all('[data-plan]').forEach(button => button.addEventListener('click', () => {
   modal.showModal();
   renderPlan();
 }));
-one('.dismiss').addEventListener('click', () => modal.close());
-modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 back.addEventListener('click', () => { if (step>0) { step--; renderPlan(); } });
 
-one('#copy').addEventListener('click', async () => {
-  const source = one('#email');
-  const feedback = one('.copy-status');
+const emailDialog = one('#email-dialog');
+const workAddress = one('#work-address');
+const dialogFeedback = one('.copy-status',emailDialog);
+for (const dialog of [modal,emailDialog]) {
+  one('.dismiss',dialog).addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+}
+
+function emailDraft(brief) {
+  if (!brief) return {
+    subject: 'Marketing system for my business',
+    body: 'Hi Vardan,\r\n\r\nMy business is \r\n\r\nI’d like help with '
+  };
+  const [offer,channel,priority] = brief;
+  return {
+    subject: 'Personalized growth plan',
+    body: [
+      'Hi Vardan,', '',
+      'I’d like a personalized growth plan for my business.', '',
+      'What I sell: ' + offer,
+      'How customers find me: ' + channel,
+      'My priority: ' + priority, '',
+      'Business name or website: '
+    ].join('\r\n')
+  };
+}
+
+function openEmailOptions() {
+  const {subject,body} = emailDraft(currentBrief);
+  const to = workAddress.textContent.trim();
+  const gmail = new URLSearchParams({view:'cm',fs:'1',to,su:subject,body});
+  const outlook = new URLSearchParams({to,subject,body});
+  one('#gmail').href = 'https://mail.google.com/mail/?' + gmail.toString().replaceAll('+','%20');
+  one('#outlook').href = 'https://outlook.office.com/mail/deeplink/compose?' + outlook.toString().replaceAll('+','%20');
+  one('#draft-note').hidden = !currentBrief;
+  dialogFeedback.textContent = '';
+  emailDialog.showModal();
+}
+
+one('#email-option').addEventListener('click', openEmailOptions);
+one('#email').addEventListener('click', openEmailOptions);
+
+async function copyAddress(source,feedback) {
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(source.textContent.trim());
-    feedback.textContent = 'Email copied';
+    await navigator.clipboard.writeText(workAddress.textContent.trim());
+    copied = true;
   } catch {
     const range = document.createRange();
     range.selectNodeContents(source);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    feedback.textContent = 'Selected. Choose Copy to save.';
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) selection.removeAllRanges();
   }
+  feedback.textContent = copied ? 'Email copied' : 'Address selected. Choose Copy.';
   clearTimeout(feedback.timer);
   feedback.timer = setTimeout(() => { feedback.textContent=''; }, 3500);
-});
+}
+one('#copy-address').addEventListener('click', () => copyAddress(workAddress,dialogFeedback));
+one('#copy').addEventListener('click', () => copyAddress(one('#email'),one('.copy-status',one('.footer'))));
 
 // A quiet field of orbiting light. Pause it whenever the hero is out of view.
 (function orbitField(){

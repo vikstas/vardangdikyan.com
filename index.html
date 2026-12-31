@@ -16,8 +16,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="font" href="assets/fonts/dm-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-400.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=4">
-  <script defer src="assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <script defer src="assets/site.js?v=5"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -191,8 +191,19 @@
 
     <section id="contact" class="contact" aria-labelledby="call-title">
       <div class="call-intro">
+        <div class="host-photo" hidden>
+          <img id="host-image" data-src="https://d3v0px0pttie1i.cloudfront.net/uploads/user/avatar/36088702/71d0f24e.png" alt="Vardan Gdikyan" width="88" height="88" referrerpolicy="no-referrer" hidden>
+          <span><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span>
+        </div>
         <h2 id="call-title" tabindex="-1">Let’s build your system.</h2>
-        <p>45-minute Zoom call <span aria-hidden="true">·</span> <a id="email-option" href="mailto:vardan@vardangdikyan.com?subject=Marketing%20system%20for%20my%20business&amp;body=Hi%20Vardan%2C%0D%0A%0D%0AMy%20business%20is%20%0D%0A%0D%0AI%27d%20like%20help%20with%20">Email me instead</a></p>
+        <p id="call-options">45-minute Zoom call <span aria-hidden="true">·</span> <button type="button" id="email-option" aria-haspopup="dialog" aria-controls="email-dialog">Email me instead</button></p>
+        <div id="confirmation" hidden>
+          <p>Check your email for the invitation to your 45-minute Zoom call with Vardan Gdikyan.</p>
+          <button type="button" class="btn btn-outline" id="booking-details" aria-expanded="false" aria-controls="scheduler">
+            <span>View booking details</span>
+            <svg class="icon" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
       </div>
       <div class="calendar-shell" id="scheduler">
         <div id="calendar-notice" role="status" aria-live="polite">
@@ -207,7 +218,7 @@
   <footer class="wrap footer">
     <a href="#top" class="brand" aria-label="Vardan Gdikyan, back to top"><svg viewBox="0 0 53 36" aria-hidden="true"><use href="#mark"/></svg>Vardan Gdikyan</a>
     <div class="email-line">
-      <a href="mailto:vardan@vardangdikyan.com?subject=Marketing%20system%20for%20my%20business&amp;body=Hi%20Vardan%2C%0D%0A%0D%0AMy%20business%20is%20%0D%0A%0D%0AI%27d%20like%20help%20with%20" id="email"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>vardan@vardangdikyan.com</a>
+      <button type="button" id="email" aria-haspopup="dialog" aria-controls="email-dialog"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>vardan@vardangdikyan.com</button>
       <button type="button" id="copy" class="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button>
       <span class="copy-status" role="status"></span>
     </div>
@@ -223,6 +234,24 @@
         <div id="choices"></div>
         <div class="controls"><button class="back" type="button">Back</button><span id="plan-note">Get your plan by call or email</span></div>
       </div>
+    </div>
+  </dialog>
+  <dialog id="email-dialog" aria-labelledby="email-title">
+    <div class="dialog-content">
+      <div class="plan-head">
+        <h2 id="email-title" tabindex="-1" autofocus>Email Vardan</h2>
+        <button type="button" class="dismiss" aria-label="Close email options"><svg class="icon" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="address-row">
+        <span id="work-address">vardan@vardangdikyan.com</span>
+        <button type="button" class="copy" id="copy-address" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button>
+        <span class="copy-status" role="status"></span>
+      </div>
+      <div class="email-providers">
+        <a class="btn btn-outline" id="gmail" target="_blank" rel="noopener noreferrer">Gmail <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="btn btn-outline" id="outlook" target="_blank" rel="noopener noreferrer">Outlook <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <p id="draft-note" hidden>Both drafts include your three answers.</p>
     </div>
   </dialog>
 </body>
