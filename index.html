@@ -16,8 +16,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="font" href="assets/fonts/dm-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-400.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <script defer src="assets/site.js?v=3"></script>
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <script defer src="assets/site.js?v=4"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -32,7 +32,6 @@
       <symbol id="pages" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.1M9 5.5h.1M6 12h12M6 16h7"/></symbol>
       <symbol id="flow" viewBox="0 0 24 24"><rect x="2" y="3" width="7" height="7" rx="2"/><rect x="15" y="14" width="7" height="7" rx="2"/><path d="M9 6.5h6.5a3 3 0 0 1 3 3V14M15 17.5H8.5a3 3 0 0 1-3-3V10"/></symbol>
       <symbol id="check" viewBox="0 0 24 24"><path d="m4 12.5 5 5 11-11"/></symbol>
-      <symbol id="pin" viewBox="0 0 24 24"><path d="M19.8 10c0 5.2-7.8 12-7.8 12S4.2 15.2 4.2 10a7.8 7.8 0 1 1 15.6 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
       <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7" stroke-width="2.6"/></symbol>
       <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 2.5v5m9-5v5M3 10.5h18m-12.5 5 2.4 2.3 4.7-4.6"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5.5 18.5l13-13m-12 0h12v12"/></symbol>
@@ -51,7 +50,7 @@
         <a href="#testimonials">Testimonials</a>
         <a href="#about">About</a>
       </nav>
-      <a href="https://calendly.com/vardan-vardangdikyan/intro-call" class="btn btn-solid nav-contact" target="_blank" rel="noopener noreferrer" data-book>Book a call<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#contact" class="btn btn-solid nav-contact">Book a call<svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></a>
       <button class="menu" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -190,24 +189,28 @@
       </div>
     </section>
 
-    <section id="contact" class="contact block">
-      <div class="wrap">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Let’s build your system.</h2>
-        <p>Tell me what you sell and where customers drop off. I’ll walk you through what I’d fix first and what I’d automate.</p>
-        <a class="btn btn-solid" href="https://calendly.com/vardan-vardangdikyan/intro-call" target="_blank" rel="noopener noreferrer" data-book><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Book a call with me</a>
-        <div class="email-line">
-          <a href="mailto:vardan@vardangdikyan.com?subject=Marketing%20system%20for%20my%20business&amp;body=Hi%20Vardan%2C%0D%0A%0D%0AMy%20business%20is%20%0D%0A%0D%0AI%27d%20like%20help%20with%20" id="email"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>vardan@vardangdikyan.com</a>
-          <button type="button" id="copy" class="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button>
-          <span class="copy-status" role="status"></span>
+    <section id="contact" class="contact" aria-labelledby="call-title">
+      <div class="call-intro">
+        <h2 id="call-title" tabindex="-1">Let’s build your system.</h2>
+        <p>45-minute Zoom call <span aria-hidden="true">·</span> <a id="email-option" href="mailto:vardan@vardangdikyan.com?subject=Marketing%20system%20for%20my%20business&amp;body=Hi%20Vardan%2C%0D%0A%0D%0AMy%20business%20is%20%0D%0A%0D%0AI%27d%20like%20help%20with%20">Email me instead</a></p>
+      </div>
+      <div class="calendar-shell" id="scheduler">
+        <div id="calendar-notice" role="status" aria-live="polite">
+          <p>Loading available times…</p>
+          <button id="retry" type="button" hidden>Try again</button>
         </div>
+        <div id="calendar-slot"></div>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
     <a href="#top" class="brand" aria-label="Vardan Gdikyan, back to top"><svg viewBox="0 0 53 36" aria-hidden="true"><use href="#mark"/></svg>Vardan Gdikyan</a>
-    <span class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Los Angeles, California</span>
+    <div class="email-line">
+      <a href="mailto:vardan@vardangdikyan.com?subject=Marketing%20system%20for%20my%20business&amp;body=Hi%20Vardan%2C%0D%0A%0D%0AMy%20business%20is%20%0D%0A%0D%0AI%27d%20like%20help%20with%20" id="email"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>vardan@vardangdikyan.com</a>
+      <button type="button" id="copy" class="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg></button>
+      <span class="copy-status" role="status"></span>
+    </div>
     <span>© <span id="year">2026</span> Vardan Gdikyan</span>
   </footer>
 
@@ -218,21 +221,7 @@
       <p class="step-count"></p><h2 id="plan-title" tabindex="-1"></h2>
       <div id="questions">
         <div id="choices"></div>
-        <div class="controls"><button class="back" type="button">Back</button><span>Get your plan by call or email</span></div>
-      </div>
-      <div id="outcome" hidden>
-        <p class="plan-intro">Book a 45-minute Zoom call and I’ll walk you through your plan. Prefer email? Send me your answers and I’ll reply with your plan.</p>
-        <dl class="summary">
-          <div><dt>You sell</dt><dd id="offering"></dd></div>
-          <div><dt>Lead source</dt><dd id="source"></dd></div>
-          <div><dt>Top priority</dt><dd id="priority"></dd></div>
-        </dl>
-        <div class="plan-actions">
-          <a class="btn btn-solid" id="book-plan" href="https://calendly.com/vardan-vardangdikyan/intro-call" target="_blank" rel="noopener noreferrer" data-book><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg>Book a call</a>
-          <a class="btn btn-outline" id="discuss" href="mailto:vardan@vardangdikyan.com"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>Email me instead</a>
-        </div>
-        <p class="via">Your answers are included when you open Calendly or your email app.</p>
-        <div class="controls"><button type="button" class="restart">Edit answers</button><a id="plan-email" href="mailto:vardan@vardangdikyan.com">vardan@vardangdikyan.com</a></div>
+        <div class="controls"><button class="back" type="button">Back</button><span id="plan-note">Get your plan by call or email</span></div>
       </div>
     </div>
   </dialog>

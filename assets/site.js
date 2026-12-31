@@ -103,31 +103,36 @@ const choices = one('#choices');
 const back = one('.back');
 let step = 0;
 const answers = [];
-// December is full. Show the first open month until January begins in Los Angeles.
-// After that the scheduler chooses the month, so the link cannot go stale.
-if (Date.now() < Date.parse('2027-01-01T08:00:00Z')) {
-  for (const link of all('[data-book]')) {
-    const calendar = new URL(link.href);
-    calendar.searchParams.set('month','2027-01');
-    link.href = calendar.href;
-  }
-}
-const bookingUrl = one('#book-plan').href;
+// One inline Calendly instance serves both the page and the completed questionnaire.
+const bookingSection = one('#contact');
+const callTitle = one('#call-title');
+const shell = one('#scheduler');
+const slot = one('#calendar-slot');
+const notice = one('#calendar-notice');
+const retry = one('#retry');
+let activeBooking = '';
+let loadingTimer, revealTimer;
+let currentBrief;
 
-function prepareInquiry() {
-  const selection = answers.map((answer,i) => prompts[i].options[answer]);
-  const [offer,channel,priority] = selection;
-  one('#offering').textContent = offer;
-  one('#source').textContent = channel;
-  one('#priority').textContent = priority;
-  // Only the three preset business categories go to Calendly when the visitor follows the link.
-  const booking = new URL(bookingUrl);
-  booking.searchParams.set('utm_source', 'vardangdikyan.com');
-  booking.searchParams.set('utm_medium', 'growth-plan');
-  booking.searchParams.set('utm_campaign', 'Offer - ' + offer);
-  booking.searchParams.set('utm_content', 'Source - ' + channel);
-  booking.searchParams.set('utm_term', 'Goal - ' + priority);
-  one('#book-plan').href = booking.href;
+function getBookingURL(brief) {
+  const url = new URL('https://calendly.com/vardan-vardangdikyan/intro-call');
+  url.searchParams.set('embed_domain', location.host);
+  url.searchParams.set('embed_type','Inline');
+  url.searchParams.set('hide_event_type_details','1');
+  // December has no openings. Allow Calendly to choose the month from January onward.
+  if (Date.now() < Date.parse('2027-01-01T08:00:00Z')) url.searchParams.set('month','2027-01');
+  url.searchParams.set('utm_source','vardangdikyan.com');
+  url.searchParams.set('utm_medium',brief ? 'growth-plan' : 'website');
+  if (brief) {
+    const [offer,channel,priority] = brief;
+    url.searchParams.set('utm_campaign', 'Offer - ' + offer);
+    url.searchParams.set('utm_content', 'Source - ' + channel);
+    url.searchParams.set('utm_term', 'Goal - ' + priority);
+  }
+  return url.href.replaceAll('+', '%20');
+}
+
+function inquiryEmail([offer,channel,priority]) {
   const body = [
     'Hi Vardan,', '',
     'I’d like a personalized growth plan for my business. Here are my answers.', '',
@@ -136,37 +141,120 @@ function prepareInquiry() {
     'My priority: ' + priority, '',
     'Business name or website: '
   ].join('\r\n');
-  const mail = 'mailto:vardan@vardangdikyan.com?subject=Personalized%20growth%20plan&body=' + encodeURIComponent(body);
-  one('#discuss').href = mail;
-  one('#plan-email').href = mail;
+  return 'mailto:vardan@vardangdikyan.com?subject=Personalized%20growth%20plan&body=' + encodeURIComponent(body);
+}
+
+function displayError() {
+  clearTimeout(loadingTimer);
+  shell.classList.remove('ready');
+  notice.hidden = false;
+  one('p',notice).textContent = 'Calendar unavailable. Try again or email me above.';
+  retry.hidden = false;
+}
+
+function displayCalendar() {
+  if (shell.classList.contains('ready')) return;
+  clearTimeout(loadingTimer);
+  clearTimeout(revealTimer);
+  // Wait for Calendly to finish laying out its first view before placing it in the page.
+  revealTimer = setTimeout(() => {
+    slot.style.width = '';
+    slot.inert = false;
+    notice.hidden = true;
+    shell.classList.add('ready');
+  }, 280);
+}
+
+function mountBooking(force = false) {
+  const url = getBookingURL(currentBrief);
+  if (!force && activeBooking === url) return;
+  activeBooking = url;
+  clearTimeout(loadingTimer);
+  clearTimeout(revealTimer);
+  slot.style.width = shell.clientWidth + 'px';
+  slot.inert = true;
+  shell.classList.remove('ready');
+  notice.hidden = false;
+  retry.hidden = true;
+  one('p',notice).textContent = 'Loading available times…';
+  const host = document.createElement('div');
+  host.className = 'calendar-host';
+  slot.replaceChildren(host);
+  loadingTimer = setTimeout(displayError, 22000);
+  const frame = document.createElement('iframe');
+  frame.title = 'Book a 45-minute Zoom call with Vardan';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = url;
+  host.append(frame);
+}
+
+window.addEventListener('message', event => {
+  if (event.origin !== 'https://calendly.com') return;
+  const frame = one('iframe',slot);
+  if (!frame || event.source !== frame.contentWindow) return;
+  const name = event.data?.event;
+  if (name === 'calendly.event_type_viewed') displayCalendar();
+  if (name === 'calendly.date_and_time_selected') {
+    displayCalendar();
+    // A visitor may pick a slot far down the list on a phone.
+    requestAnimationFrame(() => {
+      if (shell.getBoundingClientRect().top < 0) shell.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
+  // Fit each Calendly step within the page without a nested scrollbar.
+  if (name !== 'calendly.page_height') return;
+  const height = Number.parseInt(event.data.payload?.height,10);
+  if (height < 280 || height > 4000 || !Number.isFinite(height)) return;
+  frame.parentElement.style.height = height + 'px';
+  displayCalendar();
+});
+
+retry.addEventListener('click', () => mountBooking(true));
+all('a[href="#contact"]').forEach(link => link.addEventListener('click', () => mountBooking()));
+if ('IntersectionObserver' in window) {
+  const nearby = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    nearby.disconnect();
+    mountBooking();
+  }, {rootMargin:'450px 0px'});
+  nearby.observe(bookingSection);
+} else mountBooking();
+
+function finishQuestions() {
+  currentBrief = answers.map((answer,i) => prompts[i].options[answer]);
+  const mail = inquiryEmail(currentBrief);
+  one('#email-option').href = mail;
+  one('#email').href = mail;
+  callTitle.textContent = 'Let’s go over your plan.';
+  step = 0;
+  modal.close();
+  mountBooking();
+  if (location.hash !== '#contact') history.pushState(null,'','#contact');
+  callTitle.focus({preventScroll:true});
+  bookingSection.scrollIntoView({behavior:'instant',block:'start'});
 }
 
 function renderPlan() {
-  const finished = step === prompts.length;
-  one('#questions').hidden = finished;
-  one('#outcome').hidden = !finished;
   all('.progress i').forEach((el,i) => el.classList.toggle('lit', i <= step));
-  one('.step-count').textContent = finished ? 'Your next step' : 'Question ' + (step + 1) + ' of ' + prompts.length;
-  if (finished) {
-    title.textContent = 'Let’s build your plan.';
-    prepareInquiry();
-  } else {
-    title.textContent = prompts[step].title;
-    choices.replaceChildren();
-    prompts[step].options.forEach((text,index) => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.textContent = text;
-      if (answers[step] === index) option.className = 'chosen';
-      option.addEventListener('click',() => {
-        if (answers[step] !== index) answers.length = step;
-        answers[step++] = index;
-        renderPlan();
-      });
-      choices.append(option);
+  one('.step-count').textContent = 'Question ' + (step + 1) + ' of ' + prompts.length;
+  one('#plan-note').textContent = step === prompts.length - 1
+    ? 'Your answers go to Calendly' : 'Get your plan by call or email';
+  title.textContent = prompts[step].title;
+  choices.replaceChildren();
+  prompts[step].options.forEach((text,index) => {
+    const option = document.createElement('button');
+    option.type = 'button';
+    option.textContent = text;
+    if (answers[step] === index) option.className = 'chosen';
+    option.addEventListener('click',() => {
+      if (answers[step] !== index) answers.length = step;
+      answers[step++] = index;
+      if (step === prompts.length) finishQuestions();
+      else renderPlan();
     });
-    back.disabled = step === 0;
-  }
+    choices.append(option);
+  });
+  back.disabled = step === 0;
   modal.scrollTop = 0;
   title.focus({preventScroll:true});
 }
@@ -177,7 +265,6 @@ all('[data-plan]').forEach(button => button.addEventListener('click', () => {
 one('.dismiss').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 back.addEventListener('click', () => { if (step>0) { step--; renderPlan(); } });
-one('.restart').addEventListener('click',() => { step = 0; renderPlan(); });
 
 one('#copy').addEventListener('click', async () => {
   const source = one('#email');

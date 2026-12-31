@@ -160,34 +160,58 @@ figcaption div span,.footer{color:#a0acc1;font-size:.91rem}
 .about p+p{margin-top:1rem}
 .about p:not(.eyebrow){max-width:35rem}
 .email-line a:hover{text-decoration:underline;text-underline-offset:.28em}
-/* Contact */
-.contact{text-align:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 55% 66% at 39% 117%,#415ec2a6,transparent 87%),radial-gradient(ellipse 50% 54% at 66% 111%,#60389570,transparent 87%),#0a0d16}
-.contact:before{content:"";position:absolute;z-index:-1;left:-20%;width:140%;height:55%;top:91%;border-radius:50%;background:#060916;border-top:1px solid #a6bbff61;box-shadow:0 -5px 26px -6px #779fff78,0 -28px 85px -35px #5856cda6}
-.contact .eyebrow{justify-content:center}
-.contact .eyebrow:after{content:"";height:1px;width:2.15rem;background:#96b3ff}
-.contact h2{font-size:clamp(3.1rem,6vw,6rem);font-weight:700;line-height:1.14;letter-spacing:-.07em;padding-bottom:.1em}
-.contact h2+p{max-width:31rem;text-wrap:pretty;margin:1rem auto 2rem}
-.email-line{display:flex;align-items:center;justify-content:center;position:relative;gap:.68rem;width:fit-content;margin:1.25rem auto 0}
-.email-line a{font-size:1.07rem;letter-spacing:-.018em;display:flex;align-items:center;gap:.6rem;color:#d4def6}
-.email-line .icon{width:1.06rem;height:1.06rem}
-.email-line .copy{width:2.05rem;height:2.05rem}
+/* The calendar is part of the page. Reuse it when a visitor completes the planner. */
+.contact{position:relative;text-align:center;isolation:isolate;overflow:hidden;overflow:clip;padding:clamp(2rem,5.4vh,4.5rem) 0 clamp(7rem,10vw,11rem);background:radial-gradient(ellipse 37rem 28rem at 50% 46%,#16234577,transparent),radial-gradient(ellipse 56% 33% at 36% 110%,#415ec2ae,transparent 94%),radial-gradient(ellipse 50% 38% at 65% 116%,#65459db5,transparent 94%),#090c14}
+.contact:before{content:"";position:absolute;z-index:-1;left:-20%;width:140%;height:22rem;bottom:-18.75rem;border-radius:50%;background:#060916;border-top:1px solid #a6bbff61;box-shadow:0 -5px 26px -6px #779fff78,0 -28px 85px -35px #5856cda6}
+.call-intro{margin:0 auto 1.65rem;padding:0 .5rem}
+.contact h2{font-size:clamp(1.74rem,4.6vw,3.5rem);font-weight:700;line-height:1.15;letter-spacing:-.06em;outline:none;padding-bottom:.1em}
+.call-intro p{margin-top:.42rem;line-height:1.5;font-size:1rem;letter-spacing:-.01em}
+.call-intro p span{margin-inline:.45rem;color:#8390af}
+.call-intro a,#retry{color:#c2d5ff;text-decoration:underline;text-decoration-color:#95b8ff80;text-underline-offset:4px}
+.call-intro a:hover,#retry:hover{color:white;text-decoration-color:currentColor}
+.calendar-shell{width:min(calc(100% - 2rem),32rem);position:relative;margin-inline:auto;isolation:isolate;overflow:hidden;overflow:clip;overflow-anchor:none;min-height:37.5rem;border-radius:1.35rem;background:#101521;border:1px solid #c5d4ff2b;box-shadow:0 14px 60px #01041270,0 0 65px #455acc10}
+#calendar-notice{position:absolute;inset:0;z-index:1;padding:clamp(4rem,15vh,7rem) 1rem 2rem;background:#101521}
+#calendar-notice p{font-size:1rem;margin-bottom:.8rem}
+#calendar-notice:has(button[hidden]):before{content:"";display:block;margin:0 auto 1rem;border:2px solid #b1c4ff33;border-top-color:#bdcdff;border-radius:50%;width:1.5rem;height:1.5rem;animation:spin .95s infinite linear}
+@keyframes spin{to{transform:rotate(1turn)}}
+#calendar-slot{mix-blend-mode:screen}
+/* Calendly centers its frame during initialization. Keep it outside the scroll
+   flow behind the loading state until the real date grid has been sized. */
+.calendar-shell:not(.ready) #calendar-slot{position:fixed;top:0;left:0;opacity:0;pointer-events:none}
+.calendar-host{height:37.5rem;width:100%;scroll-margin-top:1.25rem}
+.calendar-host iframe{display:block;border:0;width:100%;height:100%;color-scheme:light;background:white;filter:invert(1) hue-rotate(188deg) saturate(1.13) brightness(1.17) contrast(.982)}
+.email-line{display:flex;align-items:center;justify-content:center;position:relative;gap:.58rem}
+.email-line a{font-size:.96rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.55rem;color:#c9d4ee}
+.email-line .icon{width:1rem;height:1rem}
 .copy,.dismiss{border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;transition:background-color .25s;border:1px solid var(--line)}
-.copy .icon{width:1rem;height:1rem}
-.copy-status{position:absolute;top:calc(100% + .2rem);font-size:.875rem;color:var(--accent)}
-.contact .btn{min-width:12rem}
+.copy{width:2.05rem;height:2.05rem}
+.copy-status{position:absolute;top:calc(100% + .1rem);font-size:.82rem;color:var(--accent)}
 .footer{padding:2.7rem 0}
 .footer .brand{color:#f2f4f8;font-size:1.12rem}
 .footer .brand svg{width:2.35rem}
-.location{display:flex;gap:.45rem;align-items:center}
-.location .icon{width:1rem;height:1rem}
 .footer>span:last-child{justify-self:end}
+@media(max-width:540px){
+  .contact{padding:1.9rem 0 5.5rem}
+  .contact:before{bottom:-20.5rem}
+  .contact h2{font-size:clamp(1.59rem,7.8vw,2.55rem)}
+  .contact .call-intro p{font-size:.91rem;margin-top:.5rem}
+  .call-intro{margin-bottom:1.15rem}
+  .call-intro p span{margin-inline:.24rem}
+  .calendar-shell{width:max(320px,calc(100% - 1.5rem));max-width:100%;border-radius:1.12rem}
+  .footer .email-line{margin-bottom:1.3rem}
+}
+@media(max-width:345px){
+  .calendar-shell{border-inline:0;border-radius:0}
+  .contact .call-intro p{font-size:.84rem}
+}
+
 /* Growth plan */
 dialog{background:radial-gradient(ellipse 110% 47% at 100% -10%,#222d56ad,transparent 92%),#10141e;box-shadow:0 18px 100px #02040acc,inset 0 1px 2px #fff1;border:1px solid #434e67;width:min(91vw,34rem);max-height:90dvh;padding:0;color:var(--text);border-radius:1.55rem;overscroll-behavior:contain;scrollbar-color:#344462 transparent;color-scheme:dark}
 dialog::backdrop{background:#02040bcf;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 dialog[open]{animation:enter .25s ease-out both}
 @keyframes enter{0%{transform:translateY(8px);opacity:.2}100%{transform:translateY(0);opacity:1}}
 .dialog-content{padding:clamp(1.35rem,4vw,2.2rem)}
-.plan-head,.plan-head span,.progress,.controls,.plan-actions{display:flex;align-items:center}
+.plan-head,.plan-head span,.progress,.controls{display:flex;align-items:center}
 .plan-head,.controls{justify-content:space-between}
 .plan-head span{gap:.6rem;font-size:1.06rem;font-weight:700;letter-spacing:-.025em}
 .plan-head .icon{color:var(--accent)}
@@ -205,21 +229,7 @@ dialog[open]{animation:enter .25s ease-out both}
 .controls{margin-top:1.2rem;color:#acb7cc;font-size:.9rem;gap:1rem}
 .controls button{text-decoration:underline;text-underline-offset:4px;font-size:1rem;color:var(--text);padding:.35rem 0}
 .controls button:disabled{visibility:hidden}
-#plan:has(#outcome:not([hidden])) h2{margin-bottom:.9rem}
-.plan-intro{font-size:1rem;color:#c2cbdf;line-height:1.53}
-.summary{margin:1.35rem 0 0;padding:1rem 1.15rem;display:grid;gap:.65rem;border:1px solid var(--line);border-radius:1rem;background:#121b2c}
-.summary div{display:grid;grid-template-columns:6.4rem 1fr;align-items:baseline;line-height:1.35;gap:.4rem}
-.summary dt{color:#a8badf;font-size:.87rem}
-.summary dd{margin:0;color:var(--text);font-size:.94rem;letter-spacing:-.01em}
-.plan-actions{gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
-.plan-actions .btn{min-height:3.15rem;padding:.85rem 1.1rem;flex:1;white-space:nowrap;font-size:.98rem}
-.plan-actions .btn-solid{flex:1.18}
-.plan-actions .icon{width:1.1rem;height:1.1rem}
-.via{font-size:.82rem;color:#aab5cc;line-height:1.45;margin-top:.95rem}
-#plan-email{text-decoration:underline;text-underline-offset:3px;color:#c3d6fc}
-#plan-email:hover,.controls button:hover{color:#fff}
-#outcome .controls{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem;flex-wrap:wrap;gap:.5rem}
-#outcome .controls button{font-size:.91rem;font-weight:400}
+.controls button:hover{color:white}
 /* Compact screens */
 @media(max-width:1110px){
   :root{--wrap:89%;--header-h:5rem}
@@ -318,17 +328,7 @@ dialog[open]{animation:enter .25s ease-out both}
   .names{grid-template-columns:repeat(2,1fr);max-width:25rem}
 }
 @media(max-width:520px){
-  .plan-actions{display:grid;gap:.6rem;margin-top:1.15rem}
-  .plan-actions .btn{min-height:2.95rem}
-  .summary{padding:.9rem;gap:.6rem}
-  .summary div{grid-template-columns:5.35rem 1fr;gap:.5rem}
-  .summary dd{font-size:.9rem}
-  .summary dt{font-size:.82rem}
-  .plan-intro{font-size:.94rem}
-  #outcome .controls{padding-top:.75rem;margin-top:.9rem}
-  #plan-email{font-size:.82rem}
   .controls{font-size:.81rem}
-  .contact:before{top:94%}
   :root{--wrap:89%}
   .nav{gap:.55rem}
   .nav-contact{min-height:2.18rem;padding:.48rem .9rem;font-size:.875rem}
@@ -360,12 +360,10 @@ dialog[open]{animation:enter .25s ease-out both}
   .step-icon{flex-basis:2.15rem;height:2.15rem}
   .block{padding-block:3.8rem}
   h2{font-size:2.3rem}
-  .about p:not(.eyebrow),.contact p:not(.eyebrow){font-size:1rem}
+  .about p:not(.eyebrow){font-size:1rem}
   .footer{padding-block:2rem;flex-direction:column;align-items:flex-start;gap:.55rem}
 }
 @media(max-width:380px){
-  .summary div{display:block}
-  .summary dt{margin-bottom:.1rem;font-size:.75rem}
   .portrait figcaption strong{font-size:1.45rem}
   .email-line a .icon{display:none}
   .dialog-content{padding:1.15rem}
@@ -405,13 +403,7 @@ dialog[open]{animation:enter .25s ease-out both}
   .names .imagine{font-size:1.1rem}
 }
 @media(max-width:520px),(max-height:690px){
-  #outcome{display:flex;flex-direction:column}
-  .summary{order:1;margin-top:1rem}
-  #outcome .controls{order:2}
-  .plan-actions{margin-top:1rem}
-  .via{margin-top:.7rem}
   .progress{margin:1rem 0}
-  #plan:has(#outcome:not([hidden])) .step-count{display:none}
 }
 @media(max-height:690px){
   .dialog-content{padding:1rem 1.2rem}
@@ -419,7 +411,6 @@ dialog[open]{animation:enter .25s ease-out both}
   #choices button{padding:.72rem .95rem}
   #choices{gap:.5rem}
   .controls{margin-top:.65rem}
-  .plan-intro{font-size:.93rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

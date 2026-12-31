@@ -7,4 +7,4 @@ Vardan Gdikyan’s marketing and AI services site. GitHub Pages serves the repos
 - `assets/site.js` runs the service examples, three-question growth planner, and decorative canvas.
 - `assets/fonts/licenses.txt` contains the licenses for the locally served fonts.
 
-The growth planner summarizes the visitor’s answers. Vardan shares recommendations on a call or by email. The call link opens Calendly with the three choices in its tracking fields. The email link opens an editable draft addressed to Vardan with the same choices. The site does not store answers, send email, or book calls automatically.
+The contact section embeds the Calendly introduction call. Visitors can book directly or complete the growth planner first. The planner sends the three preset choices in Calendly tracking fields when it loads the widget. It also includes the choices in the optional email draft. The visitor submits the booking or sends the email. Vardan shares the personalized plan on the call or by email.
