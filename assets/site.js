@@ -114,7 +114,9 @@ const receiptToggle = one('#booking-details');
 const hostImage = one('#host-image');
 const initialTitle = callTitle.textContent;
 let activeBooking = '';
-let loadingTimer, revealTimer;
+let loadingTimer, layoutTimer;
+let calendarReady = false;
+let calendarRequested = location.hash === '#contact' || !('IntersectionObserver' in window);
 let currentBrief;
 
 function getBookingURL(brief) {
@@ -154,7 +156,7 @@ receiptToggle.addEventListener('click', () => {
 function showConfirmation(frame) {
   if (bookingSection.classList.contains('booked')) return;
   clearTimeout(loadingTimer);
-  clearTimeout(revealTimer);
+  clearTimeout(layoutTimer);
   bookingSection.classList.add('booked');
   setReceiptOpen(false);
   shell.classList.add('ready');
@@ -179,25 +181,38 @@ function displayError() {
   retry.hidden = false;
 }
 
+// Keep Calendly offscreen while it initializes. Its own focus/scroll behavior
+// must not move a visitor away from the section they are reading.
+function revealCalendar() {
+  if (!calendarReady || !calendarRequested || shell.classList.contains('ready')) return;
+  slot.style.width = '';
+  slot.inert = false;
+  notice.hidden = true;
+  retry.hidden = true;
+  shell.classList.add('ready');
+}
+
 function displayCalendar() {
-  if (shell.classList.contains('ready')) return;
+  if (calendarReady || layoutTimer || shell.classList.contains('ready')) return;
   clearTimeout(loadingTimer);
-  clearTimeout(revealTimer);
-  // Wait for Calendly to finish laying out its first view before placing it in the page.
-  revealTimer = setTimeout(() => {
-    slot.style.width = '';
-    slot.inert = false;
-    notice.hidden = true;
-    shell.classList.add('ready');
-  }, 280);
+  // Let the embed finish centering the date grid once. Ignore further resizes.
+  layoutTimer = setTimeout(() => {
+    calendarReady = true;
+    revealCalendar();
+  }, 100);
 }
 
 function mountBooking(force = false) {
   const url = getBookingURL(currentBrief);
-  if (!force && activeBooking === url) return;
+  if (!force && activeBooking === url && (notice.hidden || retry.hidden)) {
+    revealCalendar();
+    return;
+  }
   activeBooking = url;
   clearTimeout(loadingTimer);
-  clearTimeout(revealTimer);
+  clearTimeout(layoutTimer);
+  layoutTimer = null;
+  calendarReady = false;
   bookingSection.classList.remove('booked');
   one('#confirmation').hidden = true;
   one('.host-photo').hidden = true;
@@ -246,22 +261,51 @@ window.addEventListener('message', event => {
   displayCalendar();
 });
 
+function requestCalendar() {
+  calendarRequested = true;
+  mountBooking();
+}
+
 retry.addEventListener('click', () => mountBooking(true));
-all('a[href="#contact"]').forEach(link => link.addEventListener('click', () => mountBooking()));
+all('a[href="#contact"]').forEach(link => {
+  link.addEventListener('pointerenter', prepareCalendar);
+  link.addEventListener('focus', prepareCalendar);
+  link.addEventListener('click', requestCalendar);
+});
+
+// Give the page and hero image priority. Prepare one calendar during reading
+// time, respecting data saver, very slow networks and hidden tabs.
+function prepareCalendar() {
+  if (activeBooking) return;
+  const connection = window.navigator?.connection;
+  if (connection?.saveData || ['slow-2g','2g'].includes(connection?.effectiveType)) return;
+  if (document.hidden) {
+    document.addEventListener('visibilitychange', prepareCalendar, {once:true});
+    return;
+  }
+  mountBooking();
+}
+
+if (location.hash === '#contact') mountBooking();
+else window.addEventListener('load', () => {
+  if (window.requestIdleCallback) window.requestIdleCallback(prepareCalendar,{timeout:600});
+  else setTimeout(prepareCalendar,0);
+}, {once:true});
+
 if ('IntersectionObserver' in window) {
   const nearby = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return;
     nearby.disconnect();
-    mountBooking();
-  }, {rootMargin:'450px 0px'});
-  nearby.observe(bookingSection);
+    requestCalendar();
+  }, {rootMargin:'200px 0px'});
+  nearby.observe(shell);
 } else mountBooking();
 
 function finishQuestions() {
   currentBrief = answers.map((answer,i) => prompts[i].options[answer]);
   step = 0;
   modal.close();
-  mountBooking();
+  requestCalendar();
   if (location.hash !== '#contact') history.pushState(null,'','#contact');
   callTitle.focus({preventScroll:true});
   bookingSection.scrollIntoView({behavior:'instant',block:'start'});
