@@ -10,7 +10,7 @@
   --muted:#929caf;
   --accent:#a3beff;
   --line:rgba(180,201,255,.15);
-  --grad:linear-gradient(108deg,#c5dfff 3%,#9fbfff 42%,#acacf8 100%);
+  --grad:linear-gradient(108deg,#d6e5ff 3%,#a6c4ff 43%,#b6aaf8 100%);
   --header-h:5.5rem;
   --wrap:min(85.6%,82rem);
 }
@@ -38,7 +38,7 @@ svg,img{display:block}
 .skip{position:absolute;top:-8rem;left:1rem;z-index:99;padding:.7rem 1rem;border-radius:.5rem;background:white;color:#0b0f1c}
 .skip:focus{top:1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:3.5rem;padding:.8rem 1.65rem;line-height:1.3;font-size:1rem;letter-spacing:-.018em;font-weight:700;border-radius:50rem;text-align:center;transition:transform .22s,box-shadow .22s,border-color .22s,background-color .22s}
-.btn-solid{background:linear-gradient(110deg,#c5dbff,#aec7ff 58%,#b5bcff);color:#0b1324;box-shadow:inset 0 1px 1px #ffffffab,0 3px 24px #648aff1a}
+.btn-solid{background:linear-gradient(112deg,#dae9ff,#bacfff 58%,#bfbfff);color:#0b1324;box-shadow:inset 0 1px 1px #ffffffab,0 3px 24px #648aff1a}
 .btn-outline{border:1px solid #ffffff40;background:rgba(255,255,255,.018);font-weight:400}
 .btn-solid:hover{transform:translateY(-2px);box-shadow:0 5px 30px #7094ef50,inset 0 1px 2px white}
 .btn-outline:hover,.copy:hover,.dismiss:hover{background:#ffffff0d;border-color:#e7edff80}
@@ -52,7 +52,7 @@ svg,img{display:block}
 #navlinks{display:flex;align-items:center;gap:clamp(1.7rem,2.8vw,3rem)}
 #navlinks a{color:#bec3cf;letter-spacing:-.01em;font-size:.97rem;transition:color .2s}
 #navlinks a:hover,#navlinks a[aria-current]{color:white}
-.nav-contact{justify-self:end;font-size:.97rem;white-space:nowrap;min-height:2.75rem;padding:.6rem 1.25rem;font-weight:700;border-color:#c7d7ff59}
+.nav-contact{justify-self:end;font-size:.97rem;white-space:nowrap;min-height:2.75rem;padding:.6rem 1.25rem;font-weight:700;background:linear-gradient(115deg,#fff,#dde5ff);color:#070c19;letter-spacing:-.02em}
 .nav-contact .icon{width:1.06rem;height:1.06rem}
 .menu{display:none}
 /* Lead story */
@@ -69,7 +69,7 @@ h1 span{padding-right:.07em;white-space:nowrap}
 .actions{display:flex;align-items:center;gap:1rem;margin-top:2.25rem}
 .art{width:49%;height:100%;position:absolute;right:-1.2%;top:0;pointer-events:none}
 #sky{position:absolute;top:-8%;left:-35%;width:170%;height:116%;mask-image:linear-gradient(to right,transparent,#000 22%,#000 95%,transparent);opacity:.97}
-.art:before{position:absolute;inset:0 -10%;content:"";background:radial-gradient(ellipse at 61% 39%,rgba(63,106,212,.16),transparent 49%),radial-gradient(ellipse at 42% 69%,rgba(83,92,194,.16),transparent 48%);filter:blur(1.5rem)}
+.art:before{position:absolute;inset:0 -10%;content:"";background:radial-gradient(ellipse at 61% 39%,rgba(55,100,231,.2),transparent 49%),radial-gradient(ellipse at 42% 69%,rgba(105,77,221,.21),transparent 48%);filter:blur(1.5rem)}
 .object{position:absolute;width:96%;left:2%;top:50%;transform:translate3d(var(--dx,0px),calc(-50% + var(--dy,0px)),0) rotate(9deg);mix-blend-mode:screen}
 .object img{width:100%;height:auto;filter:brightness(.98) contrast(1.035) saturate(1.09);user-select:none;pointer-events:none}
 /* Clients */
@@ -143,23 +143,34 @@ figcaption{display:flex;gap:1rem;align-items:center;line-height:1.4}
 figcaption strong{font-size:1rem;display:block}
 figcaption div span,.footer{color:#a0acc1;font-size:.91rem}
 .initial{background:linear-gradient(125deg,#233655,#151b2b);border:1px solid #ffffff21;border-radius:50%;flex:0 0 3rem;height:3rem;display:grid;place-items:center;color:#b5cafb}
-.about{grid-template-columns:.8fr 1.2fr;gap:10%}
-.portrait{position:relative;isolation:isolate;justify-self:center;width:min(94%,25rem);aspect-ratio:1;border:1px solid #b0caff47;border-radius:50%;padding:.76rem}
-.portrait img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;filter:grayscale(1) contrast(.98) brightness(.9);mix-blend-mode:luminosity;background:#0c101f}
-.portrait:before{position:absolute;content:"";inset:-6%;border:1px solid #b0caff1c;border-radius:50%;z-index:-1;background:radial-gradient(circle,#35579677,transparent 75%)}
-.portrait:after{content:"";position:absolute;top:14%;right:14%;width:.56rem;height:.56rem;background:white;border-radius:50%;box-shadow:0 0 12px 3px #91b1ff}
+.about{grid-template-columns:.86fr 1.14fr;gap:8%}
+.portrait{position:relative;isolation:isolate;justify-self:center;width:min(94%,24rem);aspect-ratio:3/4;overflow:hidden;border-radius:1.15rem;background:#121317;box-shadow:0 20px 65px -32px #344d9970}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait:before,.portrait:after{position:absolute;content:"";inset:0;pointer-events:none;border-radius:inherit}
+.portrait:before{background:linear-gradient(0deg,#03040afa,#04071280 20%,transparent 38%),radial-gradient(ellipse 76% 70% at 50% 30%,transparent 42%,#04061044)}
+.portrait:after{background:radial-gradient(ellipse 64% 31% at 34% 116%,#7696ffe3 1%,#395cff66 56%,transparent),radial-gradient(ellipse 61% 27% at 81% 112%,#bf87faad,#754ca651 46%,transparent 95%);border:1px solid #cedaff29}
+.portrait figcaption{display:block;position:absolute;z-index:1;inset:auto auto 6% 7.5%;color:#fff}
+.portrait figcaption span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#c7d4f7;font-weight:700}
+.portrait figcaption strong{font-size:clamp(1.45rem,2.12vw,1.9rem);line-height:1.2;font-weight:400;letter-spacing:-.043em;margin-top:.26rem}
+.text-link{display:inline-flex;gap:.45rem;align-items:center;color:#bdcffe;margin-top:1.7rem;font-size:1rem;font-weight:700;letter-spacing:-.018em}
+.text-link .icon{width:1rem;transition:transform .23s}
+.text-link:hover{color:#f1f4ff}
+.text-link:hover .icon{transform:translate(3px,-3px)}
 .about h2{margin-bottom:1.7rem}
 .about p+p{margin-top:1rem}
 .about p:not(.eyebrow){max-width:35rem}
 .email-line a:hover{text-decoration:underline;text-underline-offset:.28em}
 /* Contact */
-.contact{text-align:center;overflow:hidden;background:radial-gradient(ellipse 70% 125% at 50% 150%,#324684 0%,#111c35 50%,transparent 86%),#0a0e18}
+.contact{text-align:center;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 55% 66% at 39% 117%,#415ec2a6,transparent 87%),radial-gradient(ellipse 50% 54% at 66% 111%,#60389570,transparent 87%),#0a0d16}
+.contact:before{content:"";position:absolute;z-index:-1;left:-20%;width:140%;height:55%;top:91%;border-radius:50%;background:#060916;border-top:1px solid #a6bbff61;box-shadow:0 -5px 26px -6px #779fff78,0 -28px 85px -35px #5856cda6}
 .contact .eyebrow{justify-content:center}
 .contact .eyebrow:after{content:"";height:1px;width:2.15rem;background:#96b3ff}
 .contact h2{font-size:clamp(3.1rem,6vw,6rem);font-weight:700;line-height:1.14;letter-spacing:-.07em;padding-bottom:.1em}
-.contact h2+p{max-width:30rem;text-wrap:pretty;margin:1rem auto 1.4rem}
-.email-line{display:flex;align-items:center;justify-content:center;position:relative;gap:.68rem;width:fit-content;margin:0 auto 2.4rem}
-.email-line a{font-size:clamp(1.1rem,1.62vw,1.7rem);letter-spacing:-.035em}
+.contact h2+p{max-width:31rem;text-wrap:pretty;margin:1rem auto 2rem}
+.email-line{display:flex;align-items:center;justify-content:center;position:relative;gap:.68rem;width:fit-content;margin:1.25rem auto 0}
+.email-line a{font-size:1.07rem;letter-spacing:-.018em;display:flex;align-items:center;gap:.6rem;color:#d4def6}
+.email-line .icon{width:1.06rem;height:1.06rem}
+.email-line .copy{width:2.05rem;height:2.05rem}
 .copy,.dismiss{border-radius:50%;height:2.4rem;width:2.4rem;display:grid;place-items:center;transition:background-color .25s;border:1px solid var(--line)}
 .copy .icon{width:1rem;height:1rem}
 .copy-status{position:absolute;top:calc(100% + .2rem);font-size:.875rem;color:var(--accent)}
@@ -171,7 +182,7 @@ figcaption div span,.footer{color:#a0acc1;font-size:.91rem}
 .location .icon{width:1rem;height:1rem}
 .footer>span:last-child{justify-self:end}
 /* Growth plan */
-dialog{background:#101520;box-shadow:0 18px 100px #02040acc,inset 0 1px 2px #fff1;border:1px solid #434e67;width:min(91vw,34rem);max-height:90dvh;padding:0;color:var(--text);border-radius:1.55rem;overscroll-behavior:contain;scrollbar-color:#344462 transparent;color-scheme:dark}
+dialog{background:radial-gradient(ellipse 110% 47% at 100% -10%,#222d56ad,transparent 92%),#10141e;box-shadow:0 18px 100px #02040acc,inset 0 1px 2px #fff1;border:1px solid #434e67;width:min(91vw,34rem);max-height:90dvh;padding:0;color:var(--text);border-radius:1.55rem;overscroll-behavior:contain;scrollbar-color:#344462 transparent;color-scheme:dark}
 dialog::backdrop{background:#02040bcf;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 dialog[open]{animation:enter .25s ease-out both}
 @keyframes enter{0%{transform:translateY(8px);opacity:.2}100%{transform:translateY(0);opacity:1}}
@@ -194,13 +205,21 @@ dialog[open]{animation:enter .25s ease-out both}
 .controls{margin-top:1.2rem;color:#acb7cc;font-size:.9rem;gap:1rem}
 .controls button{text-decoration:underline;text-underline-offset:4px;font-size:1rem;color:var(--text);padding:.35rem 0}
 .controls button:disabled{visibility:hidden}
-#recommendations{list-style:none;padding:0}
-#recommendations li{margin-bottom:1.16rem}
-#recommendations b{letter-spacing:-.025em;display:block;margin-bottom:.28rem;color:#c9d9ff}
-#recommendations p{font-size:1rem;line-height:1.5}
-.plan-actions{gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
-.plan-actions .btn{min-height:3.1rem;padding:.8rem 1.15rem;flex:1;white-space:nowrap;font-size:.95rem}
-#plan-status{line-height:1.35;color:var(--accent);text-align:right;flex:1}
+#plan:has(#outcome:not([hidden])) h2{margin-bottom:.9rem}
+.plan-intro{font-size:1rem;color:#c2cbdf;line-height:1.53}
+.summary{margin:1.35rem 0 0;padding:1rem 1.15rem;display:grid;gap:.65rem;border:1px solid var(--line);border-radius:1rem;background:#121b2c}
+.summary div{display:grid;grid-template-columns:6.4rem 1fr;align-items:baseline;line-height:1.35;gap:.4rem}
+.summary dt{color:#a8badf;font-size:.87rem}
+.summary dd{margin:0;color:var(--text);font-size:.94rem;letter-spacing:-.01em}
+.plan-actions{gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.plan-actions .btn{min-height:3.15rem;padding:.85rem 1.1rem;flex:1;white-space:nowrap;font-size:.98rem}
+.plan-actions .btn-solid{flex:1.18}
+.plan-actions .icon{width:1.1rem;height:1.1rem}
+.via{font-size:.82rem;color:#aab5cc;line-height:1.45;margin-top:.95rem}
+#plan-email{text-decoration:underline;text-underline-offset:3px;color:#c3d6fc}
+#plan-email:hover,.controls button:hover{color:#fff}
+#outcome .controls{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem;flex-wrap:wrap;gap:.5rem}
+#outcome .controls button{font-size:.91rem;font-weight:400}
 /* Compact screens */
 @media(max-width:1110px){
   :root{--wrap:89%;--header-h:5rem}
@@ -289,7 +308,8 @@ dialog[open]{animation:enter .25s ease-out both}
   .metric{font-size:3.62rem;margin:.4rem 0 .34rem}
   .measure{font-size:1.13rem;margin-bottom:.65rem}
   .quotes figure{gap:1.25rem}
-  .portrait{width:min(65vw,18rem);margin-bottom:3.2rem}
+  .portrait{width:min(100%,21rem);margin-bottom:2.75rem}
+  .portrait figcaption strong{font-size:1.7rem}
   .about p:not(.eyebrow){max-width:100%}
   .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.86rem}
   .footer .brand{flex:0 0 100%;margin-bottom:.6rem}
@@ -298,6 +318,17 @@ dialog[open]{animation:enter .25s ease-out both}
   .names{grid-template-columns:repeat(2,1fr);max-width:25rem}
 }
 @media(max-width:520px){
+  .plan-actions{display:grid;gap:.6rem;margin-top:1.15rem}
+  .plan-actions .btn{min-height:2.95rem}
+  .summary{padding:.9rem;gap:.6rem}
+  .summary div{grid-template-columns:5.35rem 1fr;gap:.5rem}
+  .summary dd{font-size:.9rem}
+  .summary dt{font-size:.82rem}
+  .plan-intro{font-size:.94rem}
+  #outcome .controls{padding-top:.75rem;margin-top:.9rem}
+  #plan-email{font-size:.82rem}
+  .controls{font-size:.81rem}
+  .contact:before{top:94%}
   :root{--wrap:89%}
   .nav{gap:.55rem}
   .nav-contact{min-height:2.18rem;padding:.48rem .9rem;font-size:.875rem}
@@ -333,6 +364,12 @@ dialog[open]{animation:enter .25s ease-out both}
   .footer{padding-block:2rem;flex-direction:column;align-items:flex-start;gap:.55rem}
 }
 @media(max-width:380px){
+  .summary div{display:block}
+  .summary dt{margin-bottom:.1rem;font-size:.75rem}
+  .portrait figcaption strong{font-size:1.45rem}
+  .email-line a .icon{display:none}
+  .dialog-content{padding:1.15rem}
+  .controls{gap:.5rem}
   .brand{font-size:.95rem;gap:.4rem}
   .brand svg{width:2rem}
   .nav-contact{padding:.45rem .7rem}
@@ -366,6 +403,23 @@ dialog[open]{animation:enter .25s ease-out both}
   .names .lady{font-size:1.24rem}
   .names .paget{font-size:.95rem}
   .names .imagine{font-size:1.1rem}
+}
+@media(max-width:520px),(max-height:690px){
+  #outcome{display:flex;flex-direction:column}
+  .summary{order:1;margin-top:1rem}
+  #outcome .controls{order:2}
+  .plan-actions{margin-top:1rem}
+  .via{margin-top:.7rem}
+  .progress{margin:1rem 0}
+  #plan:has(#outcome:not([hidden])) .step-count{display:none}
+}
+@media(max-height:690px){
+  .dialog-content{padding:1rem 1.2rem}
+  .dialog-content h2{font-size:1.65rem;margin:.55rem 0 1rem}
+  #choices button{padding:.72rem .95rem}
+  #choices{gap:.5rem}
+  .controls{margin-top:.65rem}
+  .plan-intro{font-size:.93rem}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

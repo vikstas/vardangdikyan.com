@@ -91,92 +91,65 @@ serviceButtons.forEach(button => {
   });
 });
 
-// Fast, local recommendations. The contact link opens an editable draft.
+// Collect the brief locally. Vardan shares the plan in a conversation.
 const prompts = [
   {title:'What do you sell?', options:['A service or appointments','Physical products','Courses or memberships']},
   {title:'Where do most customers find you?', options:['Social media or paid ads','Search or a local listing','Referrals or my email list','I’m not sure yet']},
   {title:'Where do you need the most help?', options:['Getting more qualified leads','Turning interest into sales','Keeping up with follow-ups','Bringing customers back']}
 ];
-const channels = [
-  ['Test two ad angles','Show the same offer to the same audience. Compare a customer story with a short demonstration, using a separate tracking link for each.'],
-  ['Match the search','Find the query that brings in your best customers. Send those visitors to a page that answers that specific question and offers one next step.'],
-  ['Learn why buyers say yes','Ask three recent buyers what convinced them. Use their words in an email to subscribers and give them one clear invitation to share.'],
-  ['Find your best source','Add a short “How did you find us?” field to your form or checkout. Record the answer with each sale and compare revenue by source.']
-];
-const journeys = [
-  [
-    ['Filter for fit','Add service area, timing, and price range to your quote form. Give good-fit prospects a direct way to book.'],
-    ['Remove a booking obstacle','Put a price range, one relevant customer story, and available times next to your booking button. Test it against the current page.'],
-    ['Build a quote sequence','After each quote, schedule an email answering a common question, with a link to pick a time. Stop reminders when they reply or book.'],
-    ['Offer the next appointment','After a completed appointment, send care tips first. Then invite the customer to rebook at the right interval for that service. Stop the reminder once they book.']
-  ],
-  [
-    ['Attract the right shopper','Use a short product finder to learn the shopper’s use case. Recommend one product and offer to email the comparison.'],
-    ['Improve the product page','Show the item in use and answer the biggest shipping or returns question beside the buy button. Compare completed orders per visit.'],
-    ['Recover abandoned carts','For opted-in shoppers, send a cart reminder with a direct link and one helpful product answer. Cancel it as soon as an order comes in.'],
-    ['Plan the second purchase','Offer a useful add-on at checkout. Follow up with product tips, then send opted-in buyers a reorder link when they’re likely to need a refill.']
-  ],
-  [
-    ['Qualify with a sample lesson','Offer one useful lesson. Ask new subscribers what they want to achieve and offer the next step that matches their answer.'],
-    ['Show what changes after enrollment','Test a short lesson preview and a student example on the sales page. Put the price and enrollment link beside them.'],
-    ['Follow up after the lesson','Send opted-in viewers different emails based on whether they finished the lesson. Stop the pitch when a student enrolls.'],
-    ['Build a path to the next course','Help inactive learners resume with a recap and a direct lesson link. Invite graduates to the next course once they finish the first one.']
-  ]
-];
-const automate = [
-  ['Sort new leads with AI','Use AI to group inquiries by need and flag missing information. Review the first batch before routing good matches to sales.'],
-  ['Turn objections into tests','Have AI group the questions in your sales conversations. Answer the most common one on the page, then compare conversion rates.'],
-  ['Personalize the first reply','Let AI draft replies from approved product and service details. Keep pricing exceptions and unusual questions in your review queue.'],
-  ['Automate the follow-up','Group buyers by their last purchase. Use AI to tailor follow-up emails, then automate the timing and stop each sequence when the customer buys again.']
-];
-const metrics = [
-  ['Cost per qualified inquiry','Bookings per inquiry','Time to first reply','Repeat booking rate'],
-  ['Product matches that lead to orders','Orders per product page visit','Recovered orders','Repeat purchase rate'],
-  ['Qualified sign-ups per visit','Enrollments per sales page visit','Enrollments after a follow-up','Returning learners']
-];
-
 const modal = one('#plan');
 const title = one('#plan-title');
 const choices = one('#choices');
 const back = one('.back');
 let step = 0;
-let answers = [];
-let planText = '';
+const answers = [];
+// December is full. Show the first open month until January begins in Los Angeles.
+// After that the scheduler chooses the month, so the link cannot go stale.
+if (Date.now() < Date.parse('2027-01-01T08:00:00Z')) {
+  for (const link of all('[data-book]')) {
+    const calendar = new URL(link.href);
+    calendar.searchParams.set('month','2027-01');
+    link.href = calendar.href;
+  }
+}
+const bookingUrl = one('#book-plan').href;
+
+function prepareInquiry() {
+  const selection = answers.map((answer,i) => prompts[i].options[answer]);
+  const [offer,channel,priority] = selection;
+  one('#offering').textContent = offer;
+  one('#source').textContent = channel;
+  one('#priority').textContent = priority;
+  // Only the three preset business categories go to Calendly when the visitor follows the link.
+  const booking = new URL(bookingUrl);
+  booking.searchParams.set('utm_source', 'vardangdikyan.com');
+  booking.searchParams.set('utm_medium', 'growth-plan');
+  booking.searchParams.set('utm_campaign', 'Offer - ' + offer);
+  booking.searchParams.set('utm_content', 'Source - ' + channel);
+  booking.searchParams.set('utm_term', 'Goal - ' + priority);
+  one('#book-plan').href = booking.href;
+  const body = [
+    'Hi Vardan,', '',
+    'I’d like a personalized growth plan for my business. Here are my answers.', '',
+    'What I sell: ' + offer,
+    'How customers find me: ' + channel,
+    'My priority: ' + priority, '',
+    'Business name or website: '
+  ].join('\r\n');
+  const mail = 'mailto:vardan@vardangdikyan.com?subject=Personalized%20growth%20plan&body=' + encodeURIComponent(body);
+  one('#discuss').href = mail;
+  one('#plan-email').href = mail;
+}
 
 function renderPlan() {
   const finished = step === prompts.length;
   one('#questions').hidden = finished;
   one('#outcome').hidden = !finished;
   all('.progress i').forEach((el,i) => el.classList.toggle('lit', i <= step));
-  one('.step-count').textContent = finished ? 'Your growth plan' : 'Question ' + (step + 1) + ' of ' + prompts.length;
+  one('.step-count').textContent = finished ? 'Your next step' : 'Question ' + (step + 1) + ' of ' + prompts.length;
   if (finished) {
-    const [business,source,goal] = answers;
-    const plan = [channels[source],journeys[business][goal],automate[goal]];
-    if (goal !== 0) [plan[0],plan[1]] = [plan[1],plan[0]];
-    const metric = metrics[business][goal];
-    title.textContent = 'Track ' + metric.toLowerCase() + '.';
-    const list = one('#recommendations');
-    list.replaceChildren();
-    for (const [headline,description] of plan) {
-      const item = document.createElement('li');
-      const head = document.createElement('b');
-      const body = document.createElement('p');
-      head.textContent = headline;
-      body.textContent = description;
-      item.append(head,body);
-      list.append(item);
-    }
-    const summary = answers.map((answer,i) => prompts[i].options[answer]);
-    planText = ['My growth plan', ...summary, '', title.textContent, '', ...plan.map(pair => pair.join('\n') + '\n'), 'Vardan Gdikyan · vardan@vardangdikyan.com'].join('\n');
-    const email = [
-      'Hi Vardan,', '', 'I’d like your help building a marketing system for ' + summary[2].toLowerCase() + '.',
-      'I used the growth planner on your site and chose these answers.', '',
-      ...summary.map(answer => '• ' + answer), '',
-      'I’d like to track ' + metric.toLowerCase() + ' and try the following steps.', '',
-      ...plan.map(pair => '• ' + pair[0]), '', 'My business is '
-    ].join('\r\n');
-    one('#discuss').href = 'mailto:vardan@vardangdikyan.com?subject=My%20marketing%20system&body=' + encodeURIComponent(email);
-    one('#plan-status').textContent = '';
+    title.textContent = 'Let’s build your plan.';
+    prepareInquiry();
   } else {
     title.textContent = prompts[step].title;
     choices.replaceChildren();
@@ -204,12 +177,14 @@ all('[data-plan]').forEach(button => button.addEventListener('click', () => {
 one('.dismiss').addEventListener('click', () => modal.close());
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
 back.addEventListener('click', () => { if (step>0) { step--; renderPlan(); } });
-one('.restart').addEventListener('click',() => { answers = []; step = 0; renderPlan(); });
+one('.restart').addEventListener('click',() => { step = 0; renderPlan(); });
 
-async function copyText(text, source, feedback, done) {
+one('#copy').addEventListener('click', async () => {
+  const source = one('#email');
+  const feedback = one('.copy-status');
   try {
-    await navigator.clipboard.writeText(text);
-    feedback.textContent = done;
+    await navigator.clipboard.writeText(source.textContent.trim());
+    feedback.textContent = 'Email copied';
   } catch {
     const range = document.createRange();
     range.selectNodeContents(source);
@@ -220,10 +195,7 @@ async function copyText(text, source, feedback, done) {
   }
   clearTimeout(feedback.timer);
   feedback.timer = setTimeout(() => { feedback.textContent=''; }, 3500);
-}
-one('#copy').addEventListener('click',() => copyText(one('#email').textContent,one('#email'),one('.copy-status'),'Email copied'));
-one('#copy-plan').addEventListener('click',() => copyText(planText,one('#recommendations'),one('#plan-status'),'Plan copied'));
-
+});
 
 // A quiet field of orbiting light. Pause it whenever the hero is out of view.
 (function orbitField(){
