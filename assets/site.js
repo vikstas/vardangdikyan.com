@@ -40,6 +40,32 @@ if ('IntersectionObserver' in window) {
 }
 one('#year').textContent = String(new Date().getFullYear());
 
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Keep one accessible client list. Its visual copy closes the loop.
+function setupClientLogos() {
+  const section = one('.clients');
+  const track = one('.client-track',section);
+  const control = one('.client-toggle',section);
+  const repeat = one('.names',track).cloneNode(true);
+  repeat.setAttribute('aria-hidden','true');
+  repeat.inert = true;
+
+  function updateMotion() {
+    if (reduceMotion.matches) repeat.remove();
+    else track.append(repeat);
+    section.classList.toggle('is-looping',!reduceMotion.matches);
+    control.hidden = reduceMotion.matches;
+  }
+  control.addEventListener('click', () => {
+    const paused = section.classList.toggle('is-paused');
+    control.setAttribute('aria-label',paused ? 'Resume logo animation' : 'Pause logo animation');
+  });
+  reduceMotion.addEventListener('change',updateMotion);
+  updateMotion();
+}
+setupClientLogos();
+
 // Each service has a concrete example. No external tools or visitor data are used.
 const examples = {
   funnels:[
@@ -68,7 +94,6 @@ const examples = {
     ["envelope", "Review a tailored introduction", "You choose who to contact"]
   ]
 };
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const serviceButtons = all('[data-service]');
 serviceButtons.forEach(button => {
   button.addEventListener('click', () => {

@@ -21,8 +21,8 @@
   <link rel="preconnect" href="https://calendly.com">
   <link rel="preload" as="font" href="assets/fonts/dm-700.woff" type="font/woff" crossorigin>
   <link rel="preload" as="font" href="assets/fonts/dm-400.woff" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=10">
-  <script defer src="assets/site.js?v=10"></script>
+  <link rel="stylesheet" href="assets/style.css?v=11">
+  <script defer src="assets/site.js?v=11"></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -80,16 +80,32 @@
       </div>
     </section>
 
-    <section class="clients wrap" id="work" aria-label="Selected clients">
-      <h2 class="rule-title">Selected clients</h2>
-      <ul class="names">
-        <li class="jake"><svg viewBox="0 0 38 26" aria-hidden="true"><rect width="38" height="26" rx="7"/><path class="cut" d="M15 7v12l10-6Z"/></svg>Jake Tran</li>
-        <li class="lady">BetterLady</li>
-        <li class="bilz"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="m1 29 4-13h6L7 29Zm9 0L17 6h6l-7 23Zm9 0 5-17h6l-5 17Zm9 0 8-27h-4l-8 27Z"/></svg>Trading With Bilz</li>
-        <li class="paget">Paget Kagy</li>
-        <li class="poke"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M2 18h36a18 18 0 0 1-14 16v2h-8v-2A18 18 0 0 1 2 18Z"/><path d="M6 15a6 6 0 0 1 10-5 6 6 0 0 1 10 1 6 6 0 0 1 8 4ZM21 7l14-6 1 2-12 6Zm6 2 11-3 .6 2-9.8 2.5Z"/></svg>Balboa Poke</li>
-        <li class="imagine"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 13 18-10 18 10-18 10Zm0 7 4.5-2.5L20 25l13.5-7.5L38 20 20 30Zm0 7 4.5-2.5L20 32l13.5-7.5L38 27 20 37Z"/></svg><span>Imagine<small>Education</small></span></li>
-      </ul>
+    <section class="clients" id="work" aria-labelledby="clients-title">
+      <div class="client-header wrap">
+        <h2 class="rule-title" id="clients-title">Selected clients</h2>
+        <button class="client-toggle" type="button" aria-controls="client-logos" aria-label="Pause logo animation" hidden>
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <circle cx="14" cy="14" r="13.25" stroke="currentColor" stroke-opacity=".36" fill="none"/>
+            <path class="pause-icon" d="M10.5 9.5h2.2v9h-2.2zm4.8 0h2.2v9h-2.2z"/>
+            <path class="play-icon" d="M11.4 8.7v10.6l8.2-5.3z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="client-window" id="client-logos">
+        <div class="client-track">
+          <ul class="names" role="list">
+            <li class="jake"><svg viewBox="0 0 38 26" aria-hidden="true"><rect width="38" height="26" rx="7"/><path class="cut" d="M15 7v12l10-6Z"/></svg>Jake Tran</li>
+            <li class="rehab"><svg viewBox="0 0 88 47" aria-hidden="true"><path d="M12 0h75.6l-5.8 11H54.5c4.1 11.2-4.4 21-17.2 22.5l6.5 12.8H31.5l-6.7-12.8h-5.6l-6.8 12.8H0l17.4-33h12.4L25 22.5h10.4c5.3 0 8.9-1.7 8.9-6.1 0-3.6-2.8-5.4-7.4-5.4H6.1Z"/><path d="M41.5 35.4c7.4-1.4 13-6.2 15.7-12.9h18.6l-5.8 11H53.9l-6.8 12.8Z"/></svg>RehabFix</li>
+            <li class="lady">BetterLady</li>
+            <li class="efx"><svg viewBox="0 0 107 52" aria-hidden="true"><path d="M0 0h72l7.2 13L87 0h17L87 24l20 28H89L63 11.5H47V17H33.5v-5.5H13V17H0Z"/><path opacity=".8" d="M0 20h29v11.5H13v9h16V52H0Zm33.5 0H63v11.5H47V52H33.5ZM51 52l18.8-25.5 7.9 11.6L67.6 52Z"/></svg><span><span class="efx-text">EFX </span>Algo</span></li>
+            <li class="nicole"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/><path opacity=".7" class="cut" d="M32 2.4A23 23 0 0 1 20.5 46.7Q35 41 34.6 22Q40 11 32 2.4Z" fill-opacity=".46"/><circle class="cut" cx="24.5" cy="9" r="4"/><path class="cut" d="M3 14c9.2-1.5 20.2.1 26.8 4C33 14 34 8.6 31 2q7.8 8 2.7 19.3C35.6 30.6 33 41 19.1 46.8Q28 40.3 29 32q-7.1 7.2-22.2 6C18.3 37 26 30.8 29.1 22.7Q24.5 15.4 3 14Z"/></svg>Nicole Hansult</li>
+            <li class="bilz"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="m1 29 4-13h6L7 29Zm9 0L17 6h6l-7 23Zm9 0 5-17h6l-5 17Zm9 0 8-27h-4l-8 27Z"/></svg>Trading With Bilz</li>
+            <li class="paget">Paget Kagy</li>
+            <li class="poke"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M2 18h36a18 18 0 0 1-14 16v2h-8v-2A18 18 0 0 1 2 18Z"/><path d="M6 15a6 6 0 0 1 10-5 6 6 0 0 1 10 1 6 6 0 0 1 8 4ZM21 7l14-6 1 2-12 6Zm6 2 11-3 .6 2-9.8 2.5Z"/></svg>Balboa Poke</li>
+            <li class="imagine"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 13 18-10 18 10-18 10Zm0 7 4.5-2.5L20 25l13.5-7.5L38 20 20 30Zm0 7 4.5-2.5L20 32l13.5-7.5L38 27 20 37Z"/></svg><span>Imagine<small>Education</small></span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="services" class="block service-section">

@@ -82,23 +82,74 @@ h1 span{padding-right:.07em;white-space:nowrap}
 .hero-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,transparent 40%,#0001 46%,#0005 54%,#0009 63%,#000b 85%)}
 /* Clients */
 .clients{padding:1.1rem 0 4.2rem}
+.client-header{position:relative}
 .rule-title{font-size:.765rem;color:#9ba5bb;text-align:center;justify-content:center;letter-spacing:.18em;gap:1.6rem}
 .rule-title:before,.rule-title:after{content:"";height:1px;flex:1;background:var(--line)}
-.names{display:flex;align-items:center;justify-content:space-between;color:#b6bdcb;gap:1.8vw;padding:2.55rem 0 0}
+.client-toggle{
+  position:absolute;top:50%;right:-.5rem;transform:translateY(-50%);
+  width:2.75rem;height:2.75rem;display:grid;place-items:center;background:var(--surface);
+  color:#a8b4cb;border-radius:50%;transition:color .2s;
+}
+.client-toggle svg{width:1.68rem;fill:currentColor}
+.client-toggle:hover,.client-toggle:focus-visible{color:#f2f6ff}
+.client-toggle .play-icon,.is-paused .pause-icon{display:none}
+.is-paused .play-icon{display:block}
+.client-window{max-width:96rem;margin:clamp(1.85rem,3vw,2.55rem) auto 0;overflow-x:auto}
+.client-track{display:flex;width:max-content}
+.names{
+  --space:clamp(2.4rem,4.95vw,4.85rem);
+  display:flex;align-items:center;justify-content:space-around;flex:1 0 auto;
+  gap:var(--space);padding:.2rem calc(var(--space)/2);
+  color:#bac2d2;font-size:clamp(1.08rem,1.62vw,1.5rem);
+}
 .names li{display:flex;align-items:center;white-space:nowrap;line-height:1}
-.names svg{fill:currentColor}
+.names svg{fill:currentColor;flex:none;height:auto}
 .names .cut{fill:var(--surface)}
-.jake{font-family:Bebas,Impact,sans-serif;font-size:clamp(1.75rem,2.28vw,2.28rem);text-transform:uppercase;gap:.26em}
+.jake{font-family:Bebas,Impact,sans-serif;font-size:1.49em;text-transform:uppercase;gap:.26em}
 .jake svg{width:.98em}
-.lady{font:italic 400 clamp(1.4rem,2.08vw,2.09rem) Lora,Georgia,serif;letter-spacing:-.065em}
-.bilz{font-size:clamp(1.03rem,1.51vw,1.48rem);letter-spacing:-.055em;font-weight:700;gap:.36em}
+.rehab{font-size:.92em;font-weight:700;letter-spacing:.025em;text-transform:uppercase;gap:.46em}
+.rehab svg{width:2.05em}
+.lady{font:italic 400 1.3em Lora,Georgia,serif;letter-spacing:-.065em}
+.efx{position:relative;gap:.36em;letter-spacing:-.04em;font-weight:700}
+.efx svg{width:2.68em}
+.efx-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nicole{font:italic 400 1.09em Lora,Georgia,serif;letter-spacing:-.045em;gap:.34em}
+.nicole svg{width:1.42em}
+.bilz{font-size:.97em;letter-spacing:-.055em;font-weight:700;gap:.36em}
 .bilz svg{width:1.42em}
-.paget{font:400 clamp(1.08rem,1.56vw,1.5rem) Georgia,serif;text-transform:uppercase;letter-spacing:.058em}
-.poke{font-size:clamp(1rem,1.52vw,1.48rem);letter-spacing:-.047em;font-weight:700;gap:.3em}
+.paget{font:400 .98em Georgia,serif;text-transform:uppercase;letter-spacing:.058em}
+.poke{letter-spacing:-.047em;font-weight:700;gap:.3em}
 .poke svg{width:1.5em}
-.imagine{font-weight:700;letter-spacing:-.045em;font-size:clamp(1.24rem,1.79vw,1.75rem);gap:.24em}
+.imagine{font-weight:700;letter-spacing:-.045em;font-size:1.15em;gap:.24em}
 .imagine svg{width:1.62em}
 .imagine small{display:block;font-size:.49em;letter-spacing:.12em;text-transform:uppercase;font-weight:400;margin-top:.18em}
+
+/* Two identical lists, including their outer half-gaps, form one continuous strip. */
+.is-looping .client-window{
+  --edges:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  -webkit-mask-image:var(--edges);mask-image:var(--edges);overflow:hidden;
+}
+.is-looping .client-track{min-width:200%;animation:client-scroll 42s linear -39.5s infinite}
+@keyframes client-scroll{to{transform:translate3d(-50%,0,0)}}
+.clients.is-paused .client-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){
+  .client-window:hover .client-track{animation-play-state:paused}
+}
+@media(max-width:770px){
+  .is-looping .client-track{animation-delay:-41.2s}
+}
+@media(prefers-reduced-motion:reduce){
+  .client-window{width:var(--wrap);overflow:visible}
+  .client-track{width:100%}
+  .names{justify-content:center;flex:1 1 auto;min-width:0;flex-wrap:wrap;gap:1.85rem clamp(1.25rem,4vw,4rem);padding:0;font-size:clamp(.92rem,2.35vw,1.3rem)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:60rem){
+  .names{gap:1.65rem 1rem;font-size:clamp(.92rem,2.6vw,1.25rem)}
+  .names li{justify-content:center;flex-basis:calc((100% - 2rem)/3)}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:31rem){
+  .names li{flex-basis:calc((100% - 1rem)/2)}
+}
 /* Services */
 .block{padding-block:clamp(5.5rem,8vw,8.8rem)}
 .block .eyebrow{margin-bottom:1.35rem}
@@ -286,7 +337,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .actions{gap:.7rem}
   .actions .btn{padding-inline:1.35rem}
   .service-layout{gap:5%}
-  .names{gap:1.2vw}
   .demo{padding-inline:1.1rem}
   .cases{grid-template-columns:repeat(2,1fr);--space:3.6vw;row-gap:3.25rem}
   .cases article:nth-child(odd){border:0}
@@ -310,13 +360,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .art{width:47%;right:-1%}
   .step{padding:.94rem 1rem;gap:.85rem}
   .clients{padding-bottom:3.4rem}
-  .names{gap:1.2vw}
-  .jake{font-size:1.47rem}
-  .lady{font-size:1.23rem}
-  .bilz,.poke{font-size:.93rem}
-  .paget{font-size:.94rem}
-  .imagine{font-size:1.09rem}
-  .imagine small{font-size:.61em}
   .service h3 button{font-size:1.1rem;gap:.8rem}
   .detail{padding-left:2.15rem;padding-right:.7rem}
   .cases{--space:2.85vw}
@@ -363,11 +406,8 @@ dialog[open]{animation:enter .25s ease-out both}
   .actions{margin-top:1.5rem;gap:.8rem}
   .actions .btn{font-size:1rem;padding-inline:1.25rem}
   .rule-title{gap:1rem}
-  .names{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:1.95rem 1rem;padding-top:2rem;max-width:35rem;margin:auto}
   .cases{margin-inline:0}
   .cases article:nth-child(odd):not(:first-child){border-top:1px solid var(--line)}
-  .poke{font-size:1.08rem}
-  .jake{font-size:1.8rem}.lady{font-size:1.5rem}.bilz{font-size:1.13rem}.paget{font-size:1.17rem}.imagine{font-size:1.3rem}
   .block{padding-block:4.5rem}
   .service-layout,.about,.cases,.quotes{grid-template-columns:1fr;gap:0}
   .service-list,.cases,.quotes{margin-top:2.1rem}
@@ -387,9 +427,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.86rem}
   .footer .brand{flex:0 0 100%;margin-bottom:.6rem}
 }
-@media(max-width:600px){
-  .names{grid-template-columns:repeat(2,1fr);max-width:25rem}
-}
 @media(max-width:520px){
   .controls{font-size:.81rem}
   :root{--wrap:89%}
@@ -405,11 +442,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .actions .btn{width:100%;min-height:3.1rem;font-size:.97rem;gap:.55rem}
   .actions .icon{width:1.1rem;height:1.1rem}
   .clients{padding:1rem 0 3rem}
-  .names{column-gap:1rem;row-gap:1.7rem}
-  .names .bilz{font-size:1rem}
-  .names .paget{font-size:1rem}
-  .names .lady{font-size:1.47rem}
-  .names .imagine{font-size:1.26rem}
   .rule-title{font-size:.75rem}
   .service h3 button{font-size:1.1rem;gap:.75rem}
   .detail{padding-left:0}
@@ -438,9 +470,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .step{padding:.85rem .7rem}
   .step-icon{flex-basis:1.85rem;height:1.85rem}
   .step .icon{width:1rem}
-  .names{column-gap:.8rem}
-  .names .bilz{font-size:.92rem}
-  .names .imagine{font-size:1.15rem}
 }
 @media(max-width:350px){
   .nav{gap:.42rem}
@@ -449,13 +478,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .nav-contact{padding-inline:.63rem}
   .menu{width:2.25rem}
   .hero .eyebrow{gap:.65rem}
-  .names .jake{font-size:1.48rem}
-  .names .bilz{font-size:.875rem}
-  .poke{font-size:1rem}
-  .names{column-gap:.35rem}
-  .names .lady{font-size:1.24rem}
-  .names .paget{font-size:.95rem}
-  .names .imagine{font-size:1.1rem}
 }
 @media(max-width:520px),(max-height:690px){
   .progress{margin:1rem 0}
