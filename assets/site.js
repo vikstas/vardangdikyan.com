@@ -252,7 +252,7 @@ function mountBooking(force = false) {
   slot.replaceChildren(host);
   loadingTimer = setTimeout(displayError, 22000);
   const frame = document.createElement('iframe');
-  frame.title = 'Book a 45-minute Zoom call with Vardan';
+  frame.title = 'Book a 45-minute call with Vardan on Google Meet';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.src = url;
   host.append(frame);
