@@ -81,26 +81,16 @@ h1 span{padding-right:.07em;white-space:nowrap}
 .hero-portrait img{width:100%;height:100%;filter:contrast(1.18) brightness(1.04);user-select:none;pointer-events:none}
 .hero-portrait:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,transparent 40%,#0001 46%,#0005 54%,#0009 63%,#000b 85%)}
 /* Clients */
-.clients{padding:1.1rem 0 4.2rem}
-.client-header{position:relative}
+.clients{--row-gap:clamp(1.85rem,3vw,2.55rem);padding:1.1rem 0 var(--row-gap)}
 .rule-title{font-size:.765rem;color:#9ba5bb;text-align:center;justify-content:center;letter-spacing:.18em;gap:1.6rem}
 .rule-title:before,.rule-title:after{content:"";height:1px;flex:1;background:var(--line)}
-.client-toggle{
-  position:absolute;top:50%;right:-.5rem;transform:translateY(-50%);
-  width:2.75rem;height:2.75rem;display:grid;place-items:center;background:var(--surface);
-  color:#a8b4cb;border-radius:50%;transition:color .2s;
-}
-.client-toggle svg{width:1.68rem;fill:currentColor}
-.client-toggle:hover,.client-toggle:focus-visible{color:#f2f6ff}
-.client-toggle .play-icon,.is-paused .pause-icon{display:none}
-.is-paused .play-icon{display:block}
-.client-window{max-width:96rem;margin:clamp(1.85rem,3vw,2.55rem) auto 0;overflow-x:auto}
+.client-window{max-width:96rem;margin:var(--row-gap) auto 0;overflow-x:auto}
 .client-track{display:flex;width:max-content}
 .names{
-  --space:clamp(2.4rem,4.95vw,4.85rem);
+  --space:clamp(2.05rem,4.4vw,4.35rem);
   display:flex;align-items:center;justify-content:space-around;flex:1 0 auto;
   gap:var(--space);padding:.2rem calc(var(--space)/2);
-  color:#bac2d2;font-size:clamp(1.08rem,1.62vw,1.5rem);
+  color:#bac2d2;font-size:clamp(1.135rem,1.7vw,1.575rem);
 }
 .names li{display:flex;align-items:center;white-space:nowrap;line-height:1}
 .names svg{fill:currentColor;flex:none;height:auto}
@@ -131,7 +121,8 @@ h1 span{padding-right:.07em;white-space:nowrap}
 }
 .is-looping .client-track{min-width:200%;animation:client-scroll 42s linear -39.5s infinite}
 @keyframes client-scroll{to{transform:translate3d(-50%,0,0)}}
-.clients.is-paused .client-track{animation-play-state:paused}
+.client-window:focus-visible{outline:2px solid var(--accent);outline-offset:.3rem}
+.client-window:focus-visible .client-track,.client-window:active .client-track{animation-play-state:paused}
 @media(hover:hover) and (pointer:fine){
   .client-window:hover .client-track{animation-play-state:paused}
 }
@@ -359,7 +350,6 @@ dialog[open]{animation:enter .25s ease-out both}
   .actions .btn{font-size:.94rem;padding-inline:1rem;min-height:3.1rem}
   .art{width:47%;right:-1%}
   .step{padding:.94rem 1rem;gap:.85rem}
-  .clients{padding-bottom:3.4rem}
   .service h3 button{font-size:1.1rem;gap:.8rem}
   .detail{padding-left:2.15rem;padding-right:.7rem}
   .cases{--space:2.85vw}
@@ -441,7 +431,7 @@ dialog[open]{animation:enter .25s ease-out both}
   .actions{flex-direction:column;gap:.7rem}
   .actions .btn{width:100%;min-height:3.1rem;font-size:.97rem;gap:.55rem}
   .actions .icon{width:1.1rem;height:1.1rem}
-  .clients{padding:1rem 0 3rem}
+  .clients{padding-top:1rem}
   .rule-title{font-size:.75rem}
   .service h3 button{font-size:1.1rem;gap:.75rem}
   .detail{padding-left:0}

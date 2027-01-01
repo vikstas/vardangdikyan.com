@@ -45,8 +45,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 // Keep one accessible client list. Its visual copy closes the loop.
 function setupClientLogos() {
   const section = one('.clients');
-  const track = one('.client-track',section);
-  const control = one('.client-toggle',section);
+  const viewport = one('.client-window',section);
+  const track = one('.client-track',viewport);
   const repeat = one('.names',track).cloneNode(true);
   repeat.setAttribute('aria-hidden','true');
   repeat.inert = true;
@@ -55,12 +55,9 @@ function setupClientLogos() {
     if (reduceMotion.matches) repeat.remove();
     else track.append(repeat);
     section.classList.toggle('is-looping',!reduceMotion.matches);
-    control.hidden = reduceMotion.matches;
+    if (reduceMotion.matches) viewport.removeAttribute('tabindex');
+    else viewport.tabIndex = 0;
   }
-  control.addEventListener('click', () => {
-    const paused = section.classList.toggle('is-paused');
-    control.setAttribute('aria-label',paused ? 'Resume logo animation' : 'Pause logo animation');
-  });
   reduceMotion.addEventListener('change',updateMotion);
   updateMotion();
 }
