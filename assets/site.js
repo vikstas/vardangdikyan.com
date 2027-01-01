@@ -420,12 +420,17 @@ one('#copy').addEventListener('click', () => copyAddress(one('#email'),one('.cop
   function resize() {
     w = canvas.offsetWidth;
     h = canvas.offsetHeight;
+    if (!w || !h) {
+      cancelAnimationFrame(frame);
+      return;
+    }
     const dpr = Math.min(2,window.devicePixelRatio || 1);
     canvas.width = Math.round(w*dpr);
     canvas.height = Math.round(h*dpr);
     unit = w / (innerWidth <= 770 ? 1.5 : 1.7);
     ctx.setTransform(dpr,0,0,dpr,w/2,h/2);
     paint();
+    schedule();
   }
   function jewel(x,y,r) {
     const glow = ctx.createRadialGradient(x,y,0,x,y,9*r);
@@ -484,13 +489,14 @@ one('#copy').addEventListener('click', () => copyAddress(one('#email'),one('.cop
   }
   function schedule() {
     cancelAnimationFrame(frame);
+    if (!w || !h) return;
     if (reduceMotion.matches) {
       dx = dy = pointerX = pointerY = 0;
       paint();
     } else if (visible && !document.hidden) frame = requestAnimationFrame(tick);
   }
   hero.addEventListener('pointermove',e => {
-    if (!fine.matches || reduceMotion.matches) return;
+    if (!w || !fine.matches || reduceMotion.matches) return;
     const bounds = hero.getBoundingClientRect();
     pointerX = ((e.clientX-bounds.left)/bounds.width - .5)*19;
     pointerY = ((e.clientY-bounds.top)/bounds.height - .5)*18;
@@ -503,5 +509,4 @@ one('#copy').addEventListener('click', () => copyAddress(one('#email'),one('.cop
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();}).observe(hero);
   }
-  schedule();
 })();

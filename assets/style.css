@@ -72,6 +72,22 @@ h1 span{padding-right:.07em;white-space:nowrap}
 .art:before{position:absolute;inset:0 -10%;content:"";background:radial-gradient(ellipse at 61% 39%,rgba(55,100,231,.2),transparent 49%),radial-gradient(ellipse at 42% 69%,rgba(105,77,221,.21),transparent 48%);filter:blur(1.5rem)}
 .object{position:absolute;width:96%;left:2%;top:50%;transform:translate3d(var(--dx,0px),calc(-50% + var(--dy,0px)),0) rotate(9deg);mix-blend-mode:screen}
 .object img{width:100%;height:auto;filter:brightness(.98) contrast(1.035) saturate(1.09);user-select:none;pointer-events:none}
+/* The desktop portrait sits in the same column as the smaller screens' artwork. */
+@media(min-width:1024px){
+  .hero{background:none}
+  #sky{display:none}
+  .art:before{
+    inset:0 -18%;
+    background:radial-gradient(ellipse 21% 44% at 51% 33%,#030408 20%,transparent),
+               radial-gradient(ellipse 37% 56% at 32% 41%,#19294bca,transparent);
+  }
+  .object{
+    left:50%;top:-3.5%;width:auto;height:134%;aspect-ratio:3/4;transform:translateX(-50%);
+    mask-image:linear-gradient(transparent 2.6%,#000 5%,#000 46%,#000b 58%,#0003 69%,transparent 77%);
+  }
+  .object img{height:100%;filter:contrast(1.18) brightness(1.04)}
+  .object:after{content:"";position:absolute;inset:0;background:linear-gradient(96deg,transparent 40%,#0001 46%,#0005 54%,#0009 63%,#000b 85%)}
+}
 /* Clients */
 .clients{padding:1.1rem 0 4.2rem}
 .rule-title{font-size:.765rem;color:#9ba5bb;text-align:center;justify-content:center;letter-spacing:.18em;gap:1.6rem}
